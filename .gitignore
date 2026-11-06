@@ -37,3 +37,9 @@ shared/types/graphql
 *.njsproj
 *.sln
 *.sw?
+# Extension build output
+extensions/*/dist/
+extensions/*/manifest.json
+
+extensions/app-home/*.png
+extensions/app-home/manifest.json

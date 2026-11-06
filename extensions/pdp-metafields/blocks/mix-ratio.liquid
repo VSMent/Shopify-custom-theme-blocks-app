@@ -1,0 +1,43 @@
+{% assign by_weight = product.metafields.custom.mix_ratio_by_weight.value %}
+{% assign by_volume = product.metafields.custom.mix_ratio_by_volume.value %}
+
+{% if by_weight != blank or by_volume != blank %}
+  <div class="pdp-block pdp-block--mix-ratio">
+    {% if block.settings.heading != blank %}
+      <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
+    {% endif %}
+    <dl class="pdp-mix-ratio">
+      {% if by_weight != blank %}
+        <div class="pdp-mix-ratio__item">
+          <dt class="pdp-mix-ratio__label">Mix Ratio by Weight</dt>
+          <dd class="pdp-mix-ratio__value">{{ by_weight }}</dd>
+        </div>
+      {% endif %}
+      {% if by_volume != blank %}
+        <div class="pdp-mix-ratio__item">
+          <dt class="pdp-mix-ratio__label">Mix Ratio by Volume</dt>
+          <dd class="pdp-mix-ratio__value">{{ by_volume }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Mix ratio",
+  "target": "content",
+  "stylesheet": "pdp-blocks.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Mix ratio"
+    }
+  ]
+}
+{% endschema %}

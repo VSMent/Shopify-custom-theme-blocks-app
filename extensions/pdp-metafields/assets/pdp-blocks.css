@@ -1,0 +1,80 @@
+.pdp-block {
+  margin-block: 1rem;
+}
+
+.pdp-block__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pdp-short-description {
+  white-space: pre-line;
+  margin: 0;
+}
+
+.pdp-specs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pdp-specs__row th,
+.pdp-specs__row td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: start;
+  vertical-align: top;
+}
+
+.pdp-specs__label {
+  font-weight: 600;
+  width: 40%;
+}
+
+.pdp-mix-ratio {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.pdp-mix-ratio__item {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pdp-mix-ratio__label {
+  font-weight: 600;
+}
+
+.pdp-instructions {
+  display: grid;
+  gap: 1rem;
+}
+
+.pdp-instructions__section {
+  margin: 0;
+}
+
+.pdp-instructions__heading {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pdp-instructions__body {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.pdp-documents {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-documents__link {
+  text-decoration: underline;
+}

@@ -1,0 +1,27 @@
+{% if product.metafields.custom.short_description.value != blank %}
+  <div class="pdp-block pdp-block--short-description">
+    {% if block.settings.heading != blank %}
+      <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
+    {% endif %}
+    <p class="pdp-short-description">{{ product.metafields.custom.short_description.value }}</p>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Short description",
+  "target": "content",
+  "stylesheet": "pdp-blocks.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Overview"
+    }
+  ]
+}
+{% endschema %}

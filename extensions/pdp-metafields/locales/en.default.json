@@ -1,0 +1,9 @@
+{
+  "pdp": {
+    "short_description": "Short description",
+    "technical_data": "Technical data",
+    "mix_ratio": "Mix ratio",
+    "instructions": "Instructions",
+    "documents": "Documents"
+  }
+}

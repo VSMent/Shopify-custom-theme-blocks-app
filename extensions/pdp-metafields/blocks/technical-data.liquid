@@ -1,0 +1,32 @@
+{% capture rows %}
+  {% render 'pdp-spec-rows', product: product %}
+{% endcapture %}
+{% assign rows = rows | strip %}
+
+{% if rows != blank %}
+  <div class="pdp-block pdp-block--technical-data">
+    {% if block.settings.heading != blank %}
+      <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
+    {% endif %}
+    {{ rows }}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Technical data",
+  "target": "content",
+  "stylesheet": "pdp-blocks.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Technical data"
+    }
+  ]
+}
+{% endschema %}

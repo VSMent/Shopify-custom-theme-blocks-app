@@ -1,0 +1,71 @@
+{% assign bulletin = product.metafields.custom.technical_bulletin.value %}
+{% assign sds_a = product.metafields.custom.safety_datasheet_part_a.value %}
+{% assign sds_b = product.metafields.custom.safety_datasheet_part_b.value %}
+
+{% if bulletin != blank or sds_a != blank or sds_b != blank %}
+  <div class="pdp-block pdp-block--documents">
+    {% if block.settings.heading != blank %}
+      <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
+    {% endif %}
+    <ul class="pdp-documents">
+      {% if bulletin != blank %}
+        <li>
+          <a class="pdp-documents__link" href="{{ bulletin }}" target="_blank" rel="noopener noreferrer">
+            {{ block.settings.bulletin_label }}
+          </a>
+        </li>
+      {% endif %}
+      {% if sds_a != blank %}
+        <li>
+          <a class="pdp-documents__link" href="{{ sds_a }}" target="_blank" rel="noopener noreferrer">
+            {{ block.settings.sds_a_label }}
+          </a>
+        </li>
+      {% endif %}
+      {% if sds_b != blank %}
+        <li>
+          <a class="pdp-documents__link" href="{{ sds_b }}" target="_blank" rel="noopener noreferrer">
+            {{ block.settings.sds_b_label }}
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Documents",
+  "target": "content",
+  "stylesheet": "pdp-blocks.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Documents"
+    },
+    {
+      "type": "text",
+      "id": "bulletin_label",
+      "label": "Technical bulletin label",
+      "default": "Technical Bulletin"
+    },
+    {
+      "type": "text",
+      "id": "sds_a_label",
+      "label": "SDS Part A label",
+      "default": "Safety Data Sheet - Part A"
+    },
+    {
+      "type": "text",
+      "id": "sds_b_label",
+      "label": "SDS Part B label",
+      "default": "Safety Data Sheet - Part B"
+    }
+  ]
+}
+{% endschema %}
