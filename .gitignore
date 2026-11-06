@@ -15,6 +15,9 @@ lerna-debug.log*
 .shopify/*
 .shopify.lock
 
+# Local notes / scratch (not part of the app)
+_/
+
 # Environment variables
 .env
 .env.*

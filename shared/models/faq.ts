@@ -32,13 +32,35 @@ function gqlFetch(query: string, variables?: Record<string, unknown>) {
   }).then((r) => r.json());
 }
 
-type FAQValues = { [K in keyof FAQ]?: FAQ[K] | null };
+type FAQValues = {
+  question?: string | null;
+  answer?: string | null;
+  // Admin may return a string if a bad write stored "true"/"false".
+  show_on_faq_page?: boolean | string | null;
+};
+
+/** Coerce Shopify metaobject boolean fields that may arrive as strings. */
+function toBool(value: unknown, fallback = true): boolean {
+  if (typeof value === "boolean") return value;
+  if (value === "true" || value === "1") return true;
+  if (value === "false" || value === "0") return false;
+  if (value == null) return fallback;
+  return Boolean(value);
+}
 
 function fromValues(values: FAQValues): FAQ {
   return {
     question: values.question ?? "",
     answer: values.answer ?? "",
-    show_on_faq_page: values.show_on_faq_page ?? true,
+    show_on_faq_page: toBool(values.show_on_faq_page, true),
+  };
+}
+
+function toWriteValues(faq: FAQ): FAQ {
+  return {
+    question: faq.question,
+    answer: faq.answer,
+    show_on_faq_page: toBool(faq.show_on_faq_page, true),
   };
 }
 
@@ -92,40 +114,54 @@ export async function listFAQs(): Promise<FAQSummary[]> {
 }
 
 export async function createFAQ(faq: FAQ): Promise<string> {
+  const values = toWriteValues(faq);
   const json = await gqlFetch(
     `#graphql
     mutation CreateMetaobject($metaobject: MetaobjectCreateInput!) {
       metaobjectCreate(metaobject: $metaobject) {
         metaobject { id }
+        userErrors { field message }
       }
     }`,
     {
       metaobject: {
         type: "$app:faq",
-        values: faq,
+        values,
       },
     },
   );
-  return json.data.metaobjectCreate.metaobject.id;
+  const payload = json.data?.metaobjectCreate;
+  const errors = payload?.userErrors as { message: string }[] | undefined;
+  if (errors?.length) {
+    throw new Error(errors.map((e) => e.message).join("; "));
+  }
+  return payload.metaobject.id;
 }
 
 export async function updateFAQ(
   id: string,
   faq: FAQ,
 ): Promise<void> {
-  await gqlFetch(
+  const values = toWriteValues(faq);
+  const json = await gqlFetch(
     `#graphql
     mutation UpdateMetaobject($id: ID!, $metaobject: MetaobjectUpdateInput!) {
       metaobjectUpdate(id: $id, metaobject: $metaobject) {
         metaobject { id }
+        userErrors { field message }
       }
     }`,
     {
       id: idToGid(id),
-      metaobject: { values: faq },
+      metaobject: { values },
     },
   );
-  primeFAQ(id, faq);
+  const payload = json.data?.metaobjectUpdate;
+  const errors = payload?.userErrors as { message: string }[] | undefined;
+  if (errors?.length) {
+    throw new Error(errors.map((e) => e.message).join("; "));
+  }
+  primeFAQ(id, values);
 }
 
 export async function deleteFAQ(id: string): Promise<void> {
