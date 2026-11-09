@@ -39,10 +39,15 @@
   },
   "settings": [
     {
+      "type": "paragraph",
+      "content": "Reads custom.mix_ratio_by_weight and custom.mix_ratio_by_volume. Empty values stay hidden."
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Mix ratio"
+      "default": "Mix ratio",
+      "info": "Shown above the content. Clear the field to hide the heading."
     },
     {
       "type": "header",
@@ -52,7 +57,7 @@
       "type": "textarea",
       "id": "custom_css",
       "label": "CSS",
-      "info": "Overrides default styles. Scope with #PdpMixRatio-…"
+      "info": "Overrides default styles. Scope with #PdpMixRatio-… (inspect the block id in the theme editor)."
     }
   ]
 }
