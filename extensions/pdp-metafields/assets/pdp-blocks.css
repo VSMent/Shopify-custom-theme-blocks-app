@@ -28,11 +28,6 @@
   font-size: 1.75rem;
 }
 
-/*
-  Pair native Price + SKU on one row.
-  Hyper keeps .product__blocks as a column flex — override with grid + !important.
-  Target .product__block:has(.pdp-sku); do not use .product__block--@app ("@" breaks CSS).
-*/
 .product__blocks:has(.pdp-sku) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
@@ -76,8 +71,9 @@
 }
 
 .pdp-short-description {
-  white-space: pre-line;
   margin: 0;
+  white-space: pre-line;
+  font-size: 1em;
 }
 
 .pdp-specs {
@@ -89,13 +85,17 @@
 .pdp-specs__row td {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  text-align: start;
   vertical-align: top;
 }
 
 .pdp-specs__label {
   font-weight: 600;
   width: 40%;
+  text-align: start;
+}
+
+.pdp-specs__value {
+  text-align: end;
 }
 
 .pdp-mix-ratio {
@@ -105,13 +105,24 @@
 }
 
 .pdp-mix-ratio__item {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .pdp-mix-ratio__label {
+  margin: 0;
   font-weight: 600;
+  font-size: 1em;
+}
+
+.pdp-mix-ratio__value {
+  margin: 0;
+  text-align: end;
+  font-size: 1em;
 }
 
 .pdp-instructions {
@@ -125,13 +136,15 @@
 
 .pdp-instructions__heading {
   margin: 0 0 0.35rem;
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 600;
+  line-height: 1.25;
 }
 
 .pdp-instructions__body {
   margin: 0;
   white-space: pre-line;
+  font-size: 1em;
 }
 
 .pdp-documents {
@@ -166,7 +179,6 @@
   line-height: 1.25;
 }
 
-/* Keep Documents heading and buttons on the same type size */
 .pdp-block--documents .pdp-block__title,
 .pdp-block--documents .pdp-documents__btn {
   font-size: 1em;
