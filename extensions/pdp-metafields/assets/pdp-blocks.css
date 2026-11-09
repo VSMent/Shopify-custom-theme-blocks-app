@@ -136,29 +136,17 @@
 }
 
 .pdp-documents__btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-sizing: border-box;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid currentColor;
-  border-radius: 0.25rem;
-  text-align: center;
-  text-decoration: none;
-  font-size: 1em;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.pdp-block--documents .pdp-block__title,
-.pdp-block--documents .pdp-documents__btn {
-  font-size: 1em;
+  justify-self: stretch;
 }
 
 .pdp-documents__btn--full {
   grid-column: 1 / -1;
+}
+
+.pdp-block--documents .pdp-block__title {
+  font-size: 1em;
 }
 
 @media (max-width: 749px) {

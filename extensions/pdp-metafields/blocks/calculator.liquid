@@ -14,12 +14,12 @@
 
   <button
     type="button"
-    class="pdp-documents__btn pdp-documents__btn--full pdp-calculator__open"
+    class="btn btn--{{ block.settings.button_style }} pdp-documents__btn pdp-documents__btn--full pdp-calculator__open"
     data-pdp-calculator-open
     aria-haspopup="dialog"
     aria-controls="{{ dialog_id }}"
   >
-    {{ block.settings.button_label }}
+    <span class="btn__text">{{ block.settings.button_label }}</span>
   </button>
 
   <dialog
@@ -79,6 +79,17 @@
       "label": "Button label",
       "default": "Material Calculator",
       "info": "Text on the button that opens the calculator modal."
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" }
+      ],
+      "default": "secondary",
+      "info": "Uses the theme button classes (btn btn--…). Match Add to cart with Secondary on Hyper."
     },
     {
       "type": "text",

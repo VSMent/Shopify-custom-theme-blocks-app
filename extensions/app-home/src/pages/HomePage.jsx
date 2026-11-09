@@ -47,7 +47,7 @@ export default function HomePage() {
     <s-page heading="Product page blocks">
       <s-banner heading="Ready to use" tone="info">
         Use Add to open the theme editor with that block ready to place on the
-        product template. Empty product fields stay hidden on the storefront.
+        product template.
       </s-banner>
 
       <s-section heading="What you get">

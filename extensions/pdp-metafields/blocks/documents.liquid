@@ -31,6 +31,7 @@
       {{ block.settings.custom_css }}
     </style>
   {% endif %}
+  {% assign btn_class = 'btn btn--' | append: block.settings.button_style %}
   <div id="{{ documents_id }}" class="pdp-block pdp-block--documents">
     {% if block.settings.heading != blank %}
       <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
@@ -39,12 +40,12 @@
     <div class="pdp-documents">
       {% if bulletin != blank %}
         <a
-          class="pdp-documents__btn pdp-documents__btn--full"
+          class="{{ btn_class }} pdp-documents__btn pdp-documents__btn--full"
           href="{{ bulletin }}"
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ block.settings.bulletin_label }}
+          <span class="btn__text">{{ block.settings.bulletin_label }}</span>
         </a>
       {% endif %}
 
@@ -57,22 +58,22 @@
         <div class="{{ sds_row_class }}">
           {% if sds_a != blank %}
             <a
-              class="pdp-documents__btn"
+              class="{{ btn_class }} pdp-documents__btn"
               href="{{ sds_a }}"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {{ block.settings.sds_a_label }}
+              <span class="btn__text">{{ block.settings.sds_a_label }}</span>
             </a>
           {% endif %}
           {% if sds_b != blank %}
             <a
-              class="pdp-documents__btn"
+              class="{{ btn_class }} pdp-documents__btn"
               href="{{ sds_b }}"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {{ block.settings.sds_b_label }}
+              <span class="btn__text">{{ block.settings.sds_b_label }}</span>
             </a>
           {% endif %}
         </div>
@@ -100,6 +101,17 @@
       "label": "Heading",
       "default": "Documents",
       "info": "Shown above the buttons. Clear the field to hide the heading."
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" }
+      ],
+      "default": "secondary",
+      "info": "Uses the theme button classes (btn btn--…). Match Add to cart with Secondary on Hyper."
     },
     {
       "type": "header",
