@@ -1,5 +1,11 @@
 {% if product.metafields.custom.short_description.value != blank %}
-  <div class="pdp-block pdp-block--short-description">
+  {% assign short_description_id = 'PdpShortDescription-' | append: block.id %}
+  {% if block.settings.custom_css != blank %}
+    <style>
+      {{ block.settings.custom_css }}
+    </style>
+  {% endif %}
+  <div id="{{ short_description_id }}" class="pdp-block pdp-block--short-description">
     {% if block.settings.heading != blank %}
       <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
     {% endif %}
@@ -21,6 +27,16 @@
       "id": "heading",
       "label": "Heading",
       "default": "Overview"
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "CSS",
+      "info": "Overrides default styles. Scope with #PdpShortDescription-…"
     }
   ]
 }
