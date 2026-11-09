@@ -1,6 +1,3 @@
-{% comment %}
-  URL resolution: theme-editor override wins; otherwise product metafield.
-{% endcomment %}
 {% if block.settings.bulletin_url != blank %}
   {% assign bulletin = block.settings.bulletin_url %}
 {% else %}
