@@ -2,13 +2,14 @@
 
 App blocks for product pages that display `custom.*` product metafields. Empty values are not rendered.
 
-| Block file | Metafields |
+| Block file | Data |
 |---|---|
 | `short-description` | `custom.short_description` |
 | `technical-data` | Spec keys (shore hardness, pour time, …) |
 | `mix-ratio` | `mix_ratio_by_weight`, `mix_ratio_by_volume` |
 | `instructions` | `notes`, `cure_inhibition` |
 | `documents` | `technical_bulletin`, `safety_datasheet_part_a/b` |
+| `sku` | Variant SKU only (pair with theme Price block; no metafield) |
 
 ## Product template placement
 

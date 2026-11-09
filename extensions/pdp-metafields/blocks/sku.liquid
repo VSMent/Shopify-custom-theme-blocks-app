@@ -1,0 +1,101 @@
+{% assign variant = product.selected_or_first_available_variant %}
+{% assign sku = variant.sku %}
+
+{% if sku != blank %}
+  {% assign sku_id = 'PdpSku-' | append: block.id %}
+  <style id="{{ sku_id }}-layout">
+    .product__blocks:has(#{{ sku_id }}) {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      align-items: start !important;
+      justify-items: stretch !important;
+      column-gap: 1rem !important;
+      row-gap: 0.75rem !important;
+      flex-direction: row !important;
+      flex-wrap: unset !important;
+    }
+    .product__blocks:has(#{{ sku_id }}) > .product__block {
+      grid-column: 1 / -1 !important;
+      width: auto !important;
+      max-width: none !important;
+      box-sizing: border-box !important;
+    }
+    .product__blocks:has(#{{ sku_id }}) > .product__block--price {
+      grid-column: 1 !important;
+      min-width: 0 !important;
+    }
+    .product__blocks:has(#{{ sku_id }}) > .product__block:has(#{{ sku_id }}) {
+      grid-column: 2 !important;
+      justify-self: end !important;
+      align-self: start !important;
+      width: auto !important;
+      margin-top: 0 !important;
+    }
+  </style>
+  {% if block.settings.custom_css != blank %}
+    <style id="{{ sku_id }}-custom">
+      {{ block.settings.custom_css }}
+    </style>
+  {% endif %}
+  <div
+    id="{{ sku_id }}"
+    class="pdp-block pdp-sku pdp-sku--{{ block.settings.font_size }}"
+    data-product-sku
+  >
+    {% if block.settings.show_label and block.settings.label != blank %}
+      <span class="pdp-sku__label">{{ block.settings.label }}</span>
+    {% endif %}
+    <span class="pdp-sku__value">{{ sku }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "SKU",
+  "target": "content",
+  "stylesheet": "pdp-blocks.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Place directly under the theme Price block. Keeps native price/discounts; shows SKU on the far right of that row."
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Font size",
+      "options": [
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" },
+        { "value": "xl", "label": "Extra large" }
+      ],
+      "default": "lg"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "Show label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "SKU"
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "CSS",
+      "info": "Overrides default styles. Scope with the block id, e.g. #PdpSku-… { color: #666; }"
+    }
+  ]
+}
+{% endschema %}

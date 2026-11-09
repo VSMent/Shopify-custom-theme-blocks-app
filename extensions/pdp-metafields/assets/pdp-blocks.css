@@ -2,10 +2,77 @@
   margin-block: 1rem;
 }
 
+.pdp-sku {
+  margin-block: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pdp-sku--sm {
+  font-size: 0.875rem;
+}
+
+.pdp-sku--md {
+  font-size: 1em;
+}
+
+.pdp-sku--lg {
+  font-size: 1.5rem;
+}
+
+.pdp-sku--xl {
+  font-size: 1.75rem;
+}
+
+/*
+  Pair native Price + SKU on one row.
+  Hyper keeps .product__blocks as a column flex — override with grid + !important.
+  Target .product__block:has(.pdp-sku); do not use .product__block--@app ("@" breaks CSS).
+*/
+.product__blocks:has(.pdp-sku) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: start !important;
+  column-gap: 1rem !important;
+  row-gap: 0.75rem !important;
+  flex-direction: unset !important;
+}
+
+.product__blocks:has(.pdp-sku) > .product__block {
+  grid-column: 1 / -1 !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+.product__blocks:has(.pdp-sku) > .product__block--price {
+  grid-column: 1 !important;
+  min-width: 0 !important;
+}
+
+.product__blocks:has(.pdp-sku) > .product__block:has(.pdp-sku) {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: start !important;
+}
+
+.pdp-sku__label {
+  font-weight: 600;
+}
+
+.pdp-sku__value {
+  font-variant-numeric: tabular-nums;
+}
+
 .pdp-block__title {
   margin: 0 0 0.75rem;
-  font-size: 1.125rem;
+  font-size: 1em;
   font-weight: 600;
+  line-height: 1.25;
 }
 
 .pdp-short-description {
@@ -94,8 +161,15 @@
   border-radius: 0.25rem;
   text-align: center;
   text-decoration: none;
+  font-size: 1em;
   font-weight: 600;
   line-height: 1.25;
+}
+
+/* Keep Documents heading and buttons on the same type size */
+.pdp-block--documents .pdp-block__title,
+.pdp-block--documents .pdp-documents__btn {
+  font-size: 1em;
 }
 
 .pdp-documents__btn--full {
