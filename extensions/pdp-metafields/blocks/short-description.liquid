@@ -23,10 +23,15 @@
   },
   "settings": [
     {
+      "type": "paragraph",
+      "content": "Reads product metafield custom.short_description. Hidden when that field is empty."
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Overview"
+      "default": "Overview",
+      "info": "Shown above the content. Clear the field to hide the heading."
     },
     {
       "type": "header",
@@ -36,7 +41,7 @@
       "type": "textarea",
       "id": "custom_css",
       "label": "CSS",
-      "info": "Overrides default styles. Scope with #PdpShortDescription-…"
+      "info": "Overrides default styles. Scope with #PdpShortDescription-… (inspect the block id in the theme editor)."
     }
   ]
 }
