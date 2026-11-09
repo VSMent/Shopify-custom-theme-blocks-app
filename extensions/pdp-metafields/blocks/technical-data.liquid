@@ -28,10 +28,15 @@
   },
   "settings": [
     {
+      "type": "paragraph",
+      "content": "Builds a table from product custom.* tech specs (mix ratios, hardness, pour/demold time, viscosity, and related fields). Empty rows are omitted; the block hides when none are set."
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Technical data"
+      "default": "Technical data",
+      "info": "Shown above the content. Clear the field to hide the heading."
     },
     {
       "type": "header",
@@ -41,7 +46,7 @@
       "type": "textarea",
       "id": "custom_css",
       "label": "CSS",
-      "info": "Overrides default styles. Scope with #PdpTechnicalData-…"
+      "info": "Overrides default styles. Scope with #PdpTechnicalData-… (inspect the block id in the theme editor)."
     }
   ]
 }
