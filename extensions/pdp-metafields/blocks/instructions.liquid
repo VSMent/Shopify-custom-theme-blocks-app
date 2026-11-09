@@ -39,10 +39,15 @@
   },
   "settings": [
     {
+      "type": "paragraph",
+      "content": "Reads custom.notes and custom.cure_inhibition. Empty sections are omitted; the block hides when both are empty."
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Instructions"
+      "default": "Instructions",
+      "info": "Shown above the content. Clear the field to hide the heading."
     },
     {
       "type": "header",
@@ -52,7 +57,7 @@
       "type": "textarea",
       "id": "custom_css",
       "label": "CSS",
-      "info": "Overrides default styles. Scope with #PdpInstructions-…"
+      "info": "Overrides default styles. Scope with #PdpInstructions-… (inspect the block id in the theme editor)."
     }
   ]
 }
