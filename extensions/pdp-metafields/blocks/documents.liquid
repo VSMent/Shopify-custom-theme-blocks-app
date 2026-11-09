@@ -1,35 +1,76 @@
-{% assign bulletin = product.metafields.custom.technical_bulletin.value %}
-{% assign sds_a = product.metafields.custom.safety_datasheet_part_a.value %}
-{% assign sds_b = product.metafields.custom.safety_datasheet_part_b.value %}
+{% comment %}
+  URL resolution: theme-editor override wins; otherwise product metafield.
+{% endcomment %}
+{% if block.settings.bulletin_url != blank %}
+  {% assign bulletin = block.settings.bulletin_url %}
+{% else %}
+  {% assign bulletin = product.metafields.custom.technical_bulletin.value %}
+{% endif %}
+{% if block.settings.sds_a_url != blank %}
+  {% assign sds_a = block.settings.sds_a_url %}
+{% else %}
+  {% assign sds_a = product.metafields.custom.safety_datasheet_part_a.value %}
+{% endif %}
+{% if block.settings.sds_b_url != blank %}
+  {% assign sds_b = block.settings.sds_b_url %}
+{% else %}
+  {% assign sds_b = product.metafields.custom.safety_datasheet_part_b.value %}
+{% endif %}
 
 {% if bulletin != blank or sds_a != blank or sds_b != blank %}
-  <div class="pdp-block pdp-block--documents">
+  {% assign documents_id = 'PdpDocuments-' | append: block.id %}
+  {% if block.settings.custom_css != blank %}
+    <style>
+      {{ block.settings.custom_css }}
+    </style>
+  {% endif %}
+  <div id="{{ documents_id }}" class="pdp-block pdp-block--documents">
     {% if block.settings.heading != blank %}
       <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
     {% endif %}
-    <ul class="pdp-documents">
+
+    <div class="pdp-documents">
       {% if bulletin != blank %}
-        <li>
-          <a class="pdp-documents__link" href="{{ bulletin }}" target="_blank" rel="noopener noreferrer">
-            {{ block.settings.bulletin_label }}
-          </a>
-        </li>
+        <a
+          class="pdp-documents__btn pdp-documents__btn--full"
+          href="{{ bulletin }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ block.settings.bulletin_label }}
+        </a>
       {% endif %}
-      {% if sds_a != blank %}
-        <li>
-          <a class="pdp-documents__link" href="{{ sds_a }}" target="_blank" rel="noopener noreferrer">
-            {{ block.settings.sds_a_label }}
-          </a>
-        </li>
+
+      {% if sds_a != blank or sds_b != blank %}
+        {% if sds_a != blank and sds_b != blank %}
+          {% assign sds_row_class = 'pdp-documents__row' %}
+        {% else %}
+          {% assign sds_row_class = 'pdp-documents__row pdp-documents__row--single' %}
+        {% endif %}
+        <div class="{{ sds_row_class }}">
+          {% if sds_a != blank %}
+            <a
+              class="pdp-documents__btn"
+              href="{{ sds_a }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ block.settings.sds_a_label }}
+            </a>
+          {% endif %}
+          {% if sds_b != blank %}
+            <a
+              class="pdp-documents__btn"
+              href="{{ sds_b }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ block.settings.sds_b_label }}
+            </a>
+          {% endif %}
+        </div>
       {% endif %}
-      {% if sds_b != blank %}
-        <li>
-          <a class="pdp-documents__link" href="{{ sds_b }}" target="_blank" rel="noopener noreferrer">
-            {{ block.settings.sds_b_label }}
-          </a>
-        </li>
-      {% endif %}
-    </ul>
+    </div>
   </div>
 {% endif %}
 
@@ -49,22 +90,62 @@
       "default": "Documents"
     },
     {
+      "type": "header",
+      "content": "Technical bulletin"
+    },
+    {
       "type": "text",
       "id": "bulletin_label",
-      "label": "Technical bulletin label",
+      "label": "Label",
       "default": "Technical Bulletin"
     },
     {
       "type": "text",
+      "id": "bulletin_url",
+      "label": "Custom URL",
+      "info": "Leave blank to use product metafield custom.technical_bulletin"
+    },
+    {
+      "type": "header",
+      "content": "SDS Part A"
+    },
+    {
+      "type": "text",
       "id": "sds_a_label",
-      "label": "SDS Part A label",
+      "label": "Label",
       "default": "Safety Data Sheet - Part A"
     },
     {
       "type": "text",
+      "id": "sds_a_url",
+      "label": "Custom URL",
+      "info": "Leave blank to use product metafield custom.safety_datasheet_part_a"
+    },
+    {
+      "type": "header",
+      "content": "SDS Part B"
+    },
+    {
+      "type": "text",
       "id": "sds_b_label",
-      "label": "SDS Part B label",
+      "label": "Label",
       "default": "Safety Data Sheet - Part B"
+    },
+    {
+      "type": "text",
+      "id": "sds_b_url",
+      "label": "Custom URL",
+      "info": "Leave blank to use product metafield custom.safety_datasheet_part_b"
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "CSS",
+      "info": "Overrides default styles."
     }
   ]
 }
