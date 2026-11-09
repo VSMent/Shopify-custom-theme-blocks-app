@@ -2,7 +2,13 @@
 {% assign by_volume = product.metafields.custom.mix_ratio_by_volume.value %}
 
 {% if by_weight != blank or by_volume != blank %}
-  <div class="pdp-block pdp-block--mix-ratio">
+  {% assign mix_ratio_id = 'PdpMixRatio-' | append: block.id %}
+  {% if block.settings.custom_css != blank %}
+    <style>
+      {{ block.settings.custom_css }}
+    </style>
+  {% endif %}
+  <div id="{{ mix_ratio_id }}" class="pdp-block pdp-block--mix-ratio">
     {% if block.settings.heading != blank %}
       <h3 class="pdp-block__title">{{ block.settings.heading }}</h3>
     {% endif %}
@@ -37,6 +43,16 @@
       "id": "heading",
       "label": "Heading",
       "default": "Mix ratio"
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "CSS",
+      "info": "Overrides default styles. Scope with #PdpMixRatio-…"
     }
   ]
 }
