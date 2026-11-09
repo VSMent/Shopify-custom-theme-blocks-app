@@ -11,20 +11,21 @@
       justify-items: stretch !important;
       column-gap: 1rem !important;
       row-gap: 0.75rem !important;
-      flex-direction: row !important;
+      flex-direction: unset !important;
       flex-wrap: unset !important;
     }
-    .product__blocks:has(#{{ sku_id }}) > .product__block {
+    .product__blocks:has(#{{ sku_id }}) > * {
       grid-column: 1 / -1 !important;
       width: auto !important;
       max-width: none !important;
       box-sizing: border-box !important;
+      justify-self: stretch !important;
     }
     .product__blocks:has(#{{ sku_id }}) > .product__block--price {
       grid-column: 1 !important;
       min-width: 0 !important;
     }
-    .product__blocks:has(#{{ sku_id }}) > .product__block:has(#{{ sku_id }}) {
+    .product__blocks:has(#{{ sku_id }}) > *:has(#{{ sku_id }}) {
       grid-column: 2 !important;
       justify-self: end !important;
       align-self: start !important;
@@ -60,7 +61,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Place directly under the theme Price block. Keeps native price/discounts; shows SKU on the far right of that row."
+      "content": "Place directly under the theme Price block. Uses the selected variant SKU (hidden when empty). Keeps native price/discounts and shows SKU on the far right of that row."
     },
     {
       "type": "select",
@@ -72,19 +73,22 @@
         { "value": "lg", "label": "Large" },
         { "value": "xl", "label": "Extra large" }
       ],
-      "default": "lg"
+      "default": "lg",
+      "info": "Match Large to typical theme price text; adjust if your theme uses a different scale."
     },
     {
       "type": "checkbox",
       "id": "show_label",
       "label": "Show label",
-      "default": false
+      "default": false,
+      "info": "When on, shows the Label text before the SKU value."
     },
     {
       "type": "text",
       "id": "label",
       "label": "Label",
-      "default": "SKU"
+      "default": "SKU",
+      "info": "Prefix text next to the SKU. Only appears when Show label is enabled."
     },
     {
       "type": "header",
@@ -94,7 +98,7 @@
       "type": "textarea",
       "id": "custom_css",
       "label": "CSS",
-      "info": "Overrides default styles. Scope with the block id, e.g. #PdpSku-… { color: #666; }"
+      "info": "Overrides default styles. Scope with #PdpSku-… (inspect the block id in the theme editor), e.g. #PdpSku-… { color: #666; }"
     }
   ]
 }
