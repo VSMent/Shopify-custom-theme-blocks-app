@@ -1,26 +1,23 @@
 {%- assign spec_keys = 'mix_ratio_by_weight,mix_ratio_by_volume,shore_hardness,pour_time,demold_time,cured_color,mixed_viscosity,specific_volume,specific_gravity,elongation,tensile_strength,die_b_tear_strength,die_t_tear_strength,working_time' | split: ',' -%}
 {%- assign labels = 'Mix Ratio by Weight,Mix Ratio by Volume,Shore Hardness,Pour Time,Demold Time,Cured Color,Mixed Viscosity,Specific Volume,Specific Gravity,Elongation,Tensile Strength,Die B Tear Strength,Die T Tear Strength,Working Time' | split: ',' -%}
 
-{%- assign has_any = false -%}
-{%- for key in spec_keys -%}
-  {%- if product.metafields.custom[key].value != blank -%}
-    {%- assign has_any = true -%}
-    {%- break -%}
-  {%- endif -%}
-{%- endfor -%}
+{%- capture spec_rows -%}
+  {%- for key in spec_keys -%}
+    {%- assign value = product.metafields.custom[key].value -%}
+    {%- if value != blank -%}
+      <tr class="pdp-specs__row">
+        <th class="pdp-specs__label" scope="row">{{ labels[forloop.index0] }}</th>
+        <td class="pdp-specs__value">{{ value }}</td>
+      </tr>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 
-{%- if has_any -%}
+{%- assign spec_rows = spec_rows | strip -%}
+{%- if spec_rows != blank -%}
   <table class="pdp-specs">
     <tbody>
-      {%- for key in spec_keys -%}
-        {%- assign value = product.metafields.custom[key].value -%}
-        {%- if value != blank -%}
-          <tr class="pdp-specs__row">
-            <th class="pdp-specs__label" scope="row">{{ labels[forloop.index0] }}</th>
-            <td class="pdp-specs__value">{{ value }}</td>
-          </tr>
-        {%- endif -%}
-      {%- endfor -%}
+      {{ spec_rows }}
     </tbody>
   </table>
 {%- endif -%}
