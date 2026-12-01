@@ -32,6 +32,16 @@
       width: auto !important;
       margin-top: 0 !important;
     }
+    .product__blocks:has(#{{ sku_id }}) > *:empty,
+    .product__blocks:has(#{{ sku_id }}) > *:has(.pdp-app-block--empty) {
+      display: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      border: none !important;
+    }
   </style>
   {% if block.settings.custom_css != blank %}
     <style id="{{ sku_id }}-custom">
@@ -48,6 +58,8 @@
     {% endif %}
     <span class="pdp-sku__value">{{ sku }}</span>
   </div>
+{% else %}
+  {% render 'pdp-hide-empty-wrapper', block_id: block.id %}
 {% endif %}
 
 {% schema %}

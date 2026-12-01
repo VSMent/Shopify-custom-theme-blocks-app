@@ -1,9 +1,8 @@
 {% capture rows %}
   {% render 'pdp-spec-rows', product: product %}
 {% endcapture %}
-{% assign rows = rows | strip %}
-
-{% if rows != blank %}
+{% comment %} App snippet renders wrap output in HTML comments; detect real table markup. {% endcomment %}
+{% if rows contains 'pdp-specs' %}
   {% assign technical_data_id = 'PdpTechnicalData-' | append: block.id %}
   {% if block.settings.custom_css != blank %}
     <style>
@@ -16,6 +15,8 @@
     {% endif %}
     {{ rows }}
   </div>
+{% else %}
+  {% render 'pdp-hide-empty-wrapper', block_id: block.id %}
 {% endif %}
 
 {% schema %}

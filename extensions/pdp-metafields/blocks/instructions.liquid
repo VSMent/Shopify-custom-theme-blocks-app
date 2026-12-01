@@ -27,6 +27,8 @@
       {% endif %}
     </div>
   </div>
+{% else %}
+  {% render 'pdp-hide-empty-wrapper', block_id: block.id %}
 {% endif %}
 
 {% schema %}

@@ -1,0 +1,14 @@
+{%- assign empty_id = 'PdpEmpty-' | append: block_id -%}
+<div id="{{ empty_id }}" class="pdp-app-block--empty" hidden></div>
+<style id="{{ empty_id }}-style">
+  .product__blocks > *:has(#{{ empty_id }}),
+  .shopify-block:has(#{{ empty_id }}) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+  }
+</style>

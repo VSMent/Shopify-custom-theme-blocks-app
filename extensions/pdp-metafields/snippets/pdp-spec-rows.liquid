@@ -3,7 +3,7 @@
 
 {%- capture spec_rows -%}
   {%- for key in spec_keys -%}
-    {%- assign value = product.metafields.custom[key].value -%}
+    {%- assign value = product.metafields.custom[key].value | strip -%}
     {%- if value != blank -%}
       <tr class="pdp-specs__row">
         <th class="pdp-specs__label" scope="row">{{ labels[forloop.index0] }}</th>
